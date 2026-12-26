@@ -1,0 +1,67 @@
+/* ============================================================
+   WowSlider — تنسيق السلايدر ببنية WowSlider القياسية
+   (#wowslider-container1 / .ws_images / .ws_bullets / .ws_next / .ws_prev)
+
+   ملاحظة: محرك WowSlider الرسمي يُولّد من تطبيق WowSlider
+   لسطح المكتب، وهو غير متوفر في بيئة التطوير هذه، لذا كُتب
+   هذا الملف وملفا wowslider.js وscript.js بنفس البنية والأسماء
+   التي يولّدها البرنامج. لاستبدالها بالملفات المولّدة رسميًا:
+   انسخ مجلدَي engine1 وdata1 الناتجين من البرنامج إلى slider/
+   وحدّث روابط الصور في html/index.html، دون تغيير بنية HTML.
+   ============================================================ */
+#wowslider-container1{
+  position:relative;direction:ltr;
+  max-width:1120px;margin:0 auto;
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 10px 34px rgba(15,43,76,.14);
+  background:#fff;
+}
+#wowslider-container1 .ws_images{overflow:hidden}
+#wowslider-container1 .ws_images ul{
+  display:flex;margin:0;padding:0;list-style:none;
+  transition:transform .65s ease;
+}
+#wowslider-container1 .ws_images li{min-width:100%;position:relative}
+#wowslider-container1 .ws_images img{
+  display:block;width:100%;height:430px;object-fit:cover;background:#fff;
+}
+#wowslider-container1 .ws_images li.contain img{object-fit:contain;padding:1.2rem}
+#wowslider-container1 .ws-title{
+  position:absolute;inset-inline:0;bottom:0;direction:rtl;text-align:right;
+  background:linear-gradient(transparent,rgba(11,21,38,.78));
+  color:#fff;font-weight:800;font-size:1.25rem;
+  padding:2.6rem 1.8rem 2.4rem;
+}
+#wowslider-container1 .ws_prev,
+#wowslider-container1 .ws_next{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;
+  background:#fff;color:#0f2b4c;font-size:1.05rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(15,43,76,.22);
+  transition:background .2s,color .2s;
+}
+#wowslider-container1 .ws_prev{left:1.1rem}
+#wowslider-container1 .ws_next{right:1.1rem}
+#wowslider-container1 .ws_prev:hover,
+#wowslider-container1 .ws_next:hover{background:#2563eb;color:#fff}
+#wowslider-container1 .ws_bullets{
+  position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:5;
+}
+#wowslider-container1 .ws_bullets div{display:flex;gap:.5rem}
+#wowslider-container1 .ws_bullets a{
+  width:12px;height:12px;border-radius:50%;
+  background:rgba(255,255,255,.55);display:block;transition:background .2s,transform .2s;
+}
+#wowslider-container1 .ws_bullets a span{display:none}
+#wowslider-container1 .ws_bullets a.ws_selbull{background:#fff;transform:scale(1.25)}
+#wowslider-container1 .ws_shadow{display:none}
+
+@media (max-width:768px){
+  #wowslider-container1 .ws_images img{height:280px}
+  #wowslider-container1 .ws-title{font-size:1.05rem;padding-bottom:2.2rem}
+}
+@media (max-width:576px){
+  #wowslider-container1 .ws_images img{height:210px}
+  #wowslider-container1 .ws_prev,#wowslider-container1 .ws_next{width:42px;height:42px}
+}
